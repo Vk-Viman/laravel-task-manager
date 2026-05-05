@@ -4,62 +4,61 @@ namespace App\Http\Controllers;
 
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        // Only fetch tasks that belong to the logged-in user
+        $tasks = Auth::user()->tasks()->latest()->get();
+        return view('tasks.index', compact('tasks'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        // Automatically assign this task to the logged-in user
+        Auth::user()->tasks()->create($validated);
+
+        return redirect()->route('tasks.index')->with('status', 'Task created!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Task $task)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Task $task)
     {
-        //
+        // SECURITY: Block user if they try to edit someone else's task
+        abort_if($task->user_id !== Auth::id(), 403);
+        
+        return view('tasks.edit', compact('task'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Task $task)
     {
-        //
+        abort_if($task->user_id !== Auth::id(), 403);
+
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        // Check if the 'is_done' checkbox was checked
+        $validated['is_done'] = $request->has('is_done');
+
+        $task->update($validated);
+
+        return redirect()->route('tasks.index')->with('status', 'Task updated!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Task $task)
     {
-        //
+        abort_if($task->user_id !== Auth::id(), 403);
+        
+        $task->delete();
+
+        return redirect()->route('tasks.index')->with('status', 'Task deleted!');
     }
 }
