@@ -20,7 +20,10 @@ class TaskController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'status' => 'nullable|in:pending,done',
         ]);
+
+        $validated['is_done'] = ($validated['status'] ?? 'pending') === 'done';
 
         // Automatically assign this task to the logged-in user
         Auth::user()->tasks()->create($validated);
@@ -43,10 +46,11 @@ class TaskController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'status' => 'nullable|in:pending,done',
         ]);
 
         // Check if the 'is_done' checkbox was checked
-        $validated['is_done'] = $request->has('is_done');
+        $validated['is_done'] = $request->has('is_done') || ($validated['status'] ?? 'pending') === 'done';
 
         $task->update($validated);
 

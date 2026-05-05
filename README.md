@@ -1,58 +1,127 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+	<img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" alt="Laravel" width="320">
 </p>
 
-## About Laravel
+<h1 align="center">Laravel Task Manager</h1>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+	A polished task management app built with Laravel Breeze, Blade, Tailwind CSS, and Vite.
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<p align="center">
+	<a href="#overview"><img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13"></a>
+	<a href="#overview"><img src="https://img.shields.io/badge/Breeze-Auth-4B5563?style=for-the-badge&logo=laravel&logoColor=white" alt="Breeze Auth"></a>
+	<a href="#tech-stack"><img src="https://img.shields.io/badge/Blade-Templates-1F2937?style=for-the-badge&logo=laravel&logoColor=white" alt="Blade"></a>
+	<a href="#tech-stack"><img src="https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"></a>
+</p>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+<p align="center">
+	<img src="https://skillicons.dev/icons?i=laravel,php,tailwindcss,vite,mysql" alt="Tech stack icons">
+</p>
 
-## Learning Laravel
+## Overview
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Laravel Task Manager is designed for fast, secure, and focused task tracking. It gives each authenticated user a clean dashboard to create, update, complete, and remove their own tasks while keeping the interface simple and easy to use.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Features
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- Secure user registration, login, and logout
+- Full task CRUD for authenticated users
+- Per-user task ownership and authorization checks
+- Task status support with `pending` and `done`
+- Clean Blade UI with Tailwind CSS styling
+- Responsive dashboard and edit workflow
+- Lightweight structure that is easy to extend
 
-## Agentic Development
+## Highlights
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Clear task workflow for everyday use
+- Polished layout with modern spacing and states
+- Strong controller-level access protection
+- Practical, maintainable project structure
 
-```bash
-composer require laravel/boost --dev
+## Tech Stack
 
-php artisan boost:install
-```
+<table>
+	<tr>
+		<td align="center" width="140">
+			<img src="https://skillicons.dev/icons?i=laravel" alt="Laravel" width="48"><br>
+			Laravel 13
+		</td>
+		<td align="center" width="140">
+			<img src="https://skillicons.dev/icons?i=php" alt="PHP" width="48"><br>
+			PHP 8.2+
+		</td>
+		<td align="center" width="140">
+			<img src="https://skillicons.dev/icons?i=tailwindcss" alt="Tailwind CSS" width="48"><br>
+			Tailwind CSS
+		</td>
+		<td align="center" width="140">
+			<img src="https://skillicons.dev/icons?i=vite" alt="Vite" width="48"><br>
+			Vite
+		</td>
+		<td align="center" width="140">
+			<img src="https://skillicons.dev/icons?i=mysql" alt="MySQL" width="48"><br>
+			MySQL
+		</td>
+	</tr>
+</table>
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Requirements
 
-## Contributing
+- PHP 8.2 or higher
+- Composer
+- Node.js and npm
+- MySQL or another supported database engine
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Installation
 
-## Code of Conduct
+1. Clone the repository.
+2. Move into the project folder.
+3. Install PHP dependencies with `composer install`.
+4. Install frontend dependencies with `npm install`.
+5. Copy `.env.example` to `.env`.
+6. Configure your database credentials in `.env`.
+7. Generate the application key with `php artisan key:generate`.
+8. Run the database migrations with `php artisan migrate`.
+9. Build the frontend assets with `npm run build`.
+10. Start the local development server with `php artisan serve`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Usage
 
-## Security Vulnerabilities
+After logging in, users are redirected to the task dashboard where they can:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- create a new task
+- mark a task as completed or pending
+- edit task details
+- delete a task
+- view only their own records
 
-## License
+## Security
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- All task routes are protected by authentication middleware.
+- Users can only access tasks that belong to their account.
+- Ownership checks are enforced before edit, update, or delete actions.
+
+## Task Model
+
+Each task includes the following fields:
+
+- title
+- description
+- status (`pending` / `done`)
+- created_at
+
+## Project Structure
+
+- [app/Http/Controllers/TaskController.php](app/Http/Controllers/TaskController.php) - task CRUD logic
+- [app/Models/Task.php](app/Models/Task.php) - task model and relationship definitions
+- [database/migrations/](database/migrations) - task table schema and updates
+- [resources/views/tasks/](resources/views/tasks) - Blade views for listing and editing tasks
+- [routes/web.php](routes/web.php) - authenticated task routes
+
+## Notes
+
+- The UI is intentionally clean, minimal, and functional.
+- Task completion is handled through the `pending` and `done` flow.
+- This project is ready to clone, run, and extend.
