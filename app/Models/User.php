@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    // Define the relationship: A User has many Tasks
+    public function tasks()
+    {
+        return $this->hasMany(Task::class);
+    }
 }
